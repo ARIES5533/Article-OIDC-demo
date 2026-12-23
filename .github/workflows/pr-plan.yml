@@ -1,0 +1,26 @@
+name: PR Plan (Article-OIDC-demo)
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure AWS Credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::770457184219:role/gha-article-oidc-demo-plan
+          aws-region: us-east-1
+
+      - name: Verify Identity
+        run: aws sts get-caller-identity
