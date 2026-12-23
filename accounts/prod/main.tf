@@ -44,9 +44,10 @@ module "github_deploy_role" {
 
   create_oidc_provider = false
   role_name            = "gha-article-oidc-demo-prod-deploy"
-  allowed_subjects     = ["repo:ARIES5533/Article-OIDC-demo:environment:production"]
+  allowed_subjects     = ["repo:ARIES5533@102994775/Article-OIDC-demo@1508522064:environment:production"]
   inline_policy_json   = data.aws_iam_policy_document.deploy_scoped.json
 }
+
 
 output "plan_role_arn" {
   value = module.github_plan_role.role_arn
