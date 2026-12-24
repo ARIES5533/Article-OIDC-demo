@@ -1,0 +1,25 @@
+name: Deploy Staging (OIDC)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::595083028195:role/gha-article-oidc-demo-staging-deploy
+          aws-region: us-east-1
+
+      - name: Verify AWS caller identity
+        run: aws sts get-caller-identity
